@@ -17,40 +17,49 @@ body {
     background: #020611;
     overflow: hidden;
     height: 100vh;
+    height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
+    font-family: Georgia, serif;
 }
 
 canvas {
-    position: absolute;
+    position: fixed;
+    inset: 0;
     width: 100%;
     height: 100%;
 }
 
 h1 {
-    position: absolute;
+    position: fixed;
     top: 8%;
+    width: 100%;
+    text-align: center;
     color: white;
-    font-family: Georgia, serif;
-    font-size: 22px;
+    font-size: clamp(22px, 6vw, 38px);
     letter-spacing: 4px;
-    text-shadow: 0 0 15px white;
+    text-shadow: 0 0 15px white, 0 0 30px #b9eaff;
     z-index: 2;
 }
 
 .music {
-    position: absolute;
-    bottom: 25px;
+    position: fixed;
+    bottom: 35px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 10;
-    width: 300px;
+    width: 280px;
+    z-index: 999;
+    text-align: center;
 }
 
 .music iframe {
+    width: 280px;
+    height: 80px;
+    border: 1px solid rgba(255,255,255,0.2);
     border-radius: 12px;
 }
+
 </style>
 </head>
 
@@ -59,14 +68,14 @@ h1 {
 <h1>Merry Christmas</h1>
 
 <canvas id="tree"></canvas>
-    
+
 <div class="music">
-  <iframe
-    src="https://www.youtube.com/embed/KhqNTjbQ71A"
-    title="Last Christmas"
-    allow="autoplay; encrypted-media"
-    allowfullscreen>
-  </iframe>
+    <iframe
+        src="https://www.youtube.com/embed/KhqNTjbQ71A"
+        title="Last Christmas"
+        allow="encrypted-media"
+        allowfullscreen>
+    </iframe>
 </div>
 
 <script>
@@ -87,11 +96,11 @@ function createTree() {
     stars = [];
 
     const cx = canvas.width / 2;
-    const top = canvas.height * 0.22;
-    const height = canvas.height * 0.55;
-    const width = canvas.width * 0.55;
+    const top = canvas.height * 0.25;
+    const height = canvas.height * 0.50;
+    const width = canvas.width * 0.70;
 
-    for (let i = 0; i < 700; i++) {
+    for (let i = 0; i < 1000; i++) {
         let t = Math.random();
         let y = top + t * height;
         let spread = t * width / 2;
@@ -99,8 +108,8 @@ function createTree() {
         particles.push({
             x: cx + (Math.random() * 2 - 1) * spread,
             y: y,
-            size: Math.random() * 2.5 + 0.5,
-            glow: Math.random() * 15 + 5,
+            size: Math.random() * 2.8 + 0.5,
+            glow: Math.random() * 18 + 5,
             color: Math.random() > 0.5
                 ? "#ffffff"
                 : "#b9eaff",
@@ -109,11 +118,11 @@ function createTree() {
         });
     }
 
-    for (let i = 0; i < 120; i++) {
+    for (let i = 0; i < 160; i++) {
         stars.push({
             x: Math.random() * canvas.width,
             y: Math.random() * canvas.height,
-            size: Math.random() * 1.5,
+            size: Math.random() * 1.8 + 0.2,
             alpha: Math.random()
         });
     }
@@ -124,24 +133,19 @@ function draw() {
 
     let time = Date.now() * 0.001;
 
+    // Background stars
     stars.forEach(star => {
-        ctx.fillStyle =
-            `rgba(255,255,255,${star.alpha})`;
+        ctx.fillStyle = `rgba(255,255,255,${star.alpha})`;
 
         ctx.beginPath();
-        ctx.arc(
-            star.x,
-            star.y,
-            star.size,
-            0,
-            Math.PI * 2
-        );
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
         ctx.fill();
     });
 
+    // Glowing tree particles
     particles.forEach(p => {
         let brightness =
-            0.5 + Math.sin(time * p.speed + p.phase) * 0.5;
+            0.35 + Math.sin(time * p.speed + p.phase) * 0.65;
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
@@ -156,12 +160,13 @@ function draw() {
     ctx.globalAlpha = 1;
     ctx.shadowBlur = 0;
 
+    // Christmas star
     let cx = canvas.width / 2;
-    let top = canvas.height * 0.19;
+    let top = canvas.height * 0.22;
 
-    ctx.font = "30px serif";
+    ctx.font = "36px serif";
     ctx.textAlign = "center";
-    ctx.shadowBlur = 25;
+    ctx.shadowBlur = 30;
     ctx.shadowColor = "#ffffff";
     ctx.fillStyle = "#ffffff";
     ctx.fillText("✦", cx, top);
