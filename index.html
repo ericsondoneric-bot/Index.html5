@@ -50,16 +50,14 @@ h1 {
     transform: translateX(-50%);
     width: 280px;
     z-index: 999;
-    text-align: center;
 }
 
 .music iframe {
     width: 280px;
     height: 80px;
-    border: 1px solid rgba(255,255,255,0.2);
+    border: none;
     border-radius: 12px;
 }
-
 </style>
 </head>
 
@@ -71,9 +69,9 @@ h1 {
 
 <div class="music">
     <iframe
-        src="https://www.youtube.com/embed/KhqNTjbQ71A"
+        src="https://www.youtube.com/embed/KhqNTjbQ71A?autoplay=1&playsinline=1"
         title="Last Christmas"
-        allow="encrypted-media"
+        allow="autoplay; encrypted-media"
         allowfullscreen>
     </iframe>
 </div>
@@ -133,7 +131,6 @@ function draw() {
 
     let time = Date.now() * 0.001;
 
-    // Background stars
     stars.forEach(star => {
         ctx.fillStyle = `rgba(255,255,255,${star.alpha})`;
 
@@ -142,7 +139,6 @@ function draw() {
         ctx.fill();
     });
 
-    // Glowing tree particles
     particles.forEach(p => {
         let brightness =
             0.35 + Math.sin(time * p.speed + p.phase) * 0.65;
@@ -160,7 +156,6 @@ function draw() {
     ctx.globalAlpha = 1;
     ctx.shadowBlur = 0;
 
-    // Christmas star
     let cx = canvas.width / 2;
     let top = canvas.height * 0.22;
 
